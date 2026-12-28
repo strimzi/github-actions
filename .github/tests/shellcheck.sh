@@ -6,7 +6,7 @@ cd "$(git rev-parse --show-toplevel)"
 
 status=0
 
-find .github -name '*.sh' -print0 | xargs -0 shellcheck -S warning || status=1
+find .github configs -name '*.sh' -print0 | xargs -0 shellcheck -S warning || status=1
 
 for action in .github/actions/*/*/action.yml; do
   steps=$(yq '.runs.steps | length' "$action")
